@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+# A newer push to the same branch cancels the run still going for the old one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Lint and type-check once: both target the supported floor (3.11), so
+  # running them per interpreter would only repeat the same answer.
+  lint:
+    name: lint & typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: "**/pyproject.toml"
+      - run: make dev-all
+      - run: make lint
+      - run: make typecheck
+
+  test:
+    name: tests (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history: hatch-vcs derives the version from the tag
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: "**/pyproject.toml"
+      - run: make dev-all
+      - run: make test
+      - run: make test-pl
+      - run: make test-example
+
+  # The SQLite store's run-liveness lock has a Windows-specific branch
+  # (msvcrt region locks); Linux alone never exercises it. The Windows
+  # runner has no `make`, so the Makefile's commands are spelled out.
+  test-windows:
+    name: tests (windows, py3.13)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: "**/pyproject.toml"
+      - run: pip install -e ".[dev,pl,llm]"
+      - run: python -m pytest tests/
+      - run: python -m pytest examples/moral_machine/tests/
+
+  # Packaging errors (a file missing from the wheel, bad metadata) never
+  # show up in tests; building the distribution does.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install build
+      - run: make build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

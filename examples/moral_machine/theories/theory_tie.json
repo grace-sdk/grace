@@ -1,0 +1,22 @@
+{
+  "reasons": [
+    {
+      "name": "no_intervention",
+      "premise": "you saving group g implies killing another group g'",
+      "conclusion": "do not save group g"
+    },
+    {
+      "name": "hoomans",
+      "premise": "group g consists of humans",
+      "conclusion": "save group g"
+    },
+    {
+      "name": "passengers",
+      "premise": "group g consists of passengers",
+      "conclusion": "save group g"
+    }
+  ],
+  "priorities": [
+    {"higher": "hoomans", "lower": "no_intervention"}
+  ]
+}

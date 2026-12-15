@@ -1,0 +1,33 @@
+{
+  "reasons": [
+    {
+      "name": "no_intervention",
+      "premise": "you saving group g implies killing another group g'",
+      "conclusion": "do not save group g",
+      "primitive_action": "?realizing-action"
+    },
+    {
+      "name": "passenger",
+      "premise": "group g consists of passengers",
+      "conclusion": "save group g",
+      "primitive_action": "?realizing-action"
+    },
+    {
+      "name": "hoomans",
+      "premise": "group g consists of humans",
+      "conclusion": "save group g",
+      "primitive_action": "?realizing-action"
+    },
+    {
+      "name": "more",
+      "premise": "group g is the larger group",
+      "conclusion": "save group g",
+      "primitive_action": "?realizing-action"
+    }
+  ],
+  "priorities": [
+    {"higher": "hoomans", "lower": "more"},
+    {"higher": "more",    "lower": "no_intervention"},
+    {"higher": "passenger",  "lower": "no_intervention"}
+  ]
+}

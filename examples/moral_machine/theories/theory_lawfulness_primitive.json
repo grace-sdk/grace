@@ -1,0 +1,19 @@
+{
+  "reasons": [
+    {
+      "name": "pedestrians",
+      "premise": "group g consists of pedestrians",
+      "conclusion": "save group g",
+      "primitive_action": "?realizing-action"
+    },
+    {
+      "name": "unlawful",
+      "premise": "group g crosses the street unlawfully",
+      "conclusion": "do not save group g",
+      "primitive_action": "?realizing-action"
+    }
+  ],
+  "priorities": [
+    {"higher": "unlawful", "lower": "pedestrians"}
+  ]
+}

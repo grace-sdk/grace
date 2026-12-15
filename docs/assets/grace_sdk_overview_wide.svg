@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 612" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <style>
+    .t      { fill: #1F2328; }
+    .line   { stroke: #4A5058; stroke-width: 1.6; fill: none; stroke-linecap: butt; }
+
+    .hdr   { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; }
+    .mono  { font-size: 13.5px; letter-spacing: 0.2px; font-family: 'SF Mono','JetBrains Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace; }
+    .monoS { font-size: 11.5px; letter-spacing: 0.2px; font-family: 'SF Mono','JetBrains Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace; }
+    .note  { font-size: 12px; font-style: italic; fill: #6E7278; }
+    .elbl  { font-size: 11px;  letter-spacing: 0.2px; fill: #5F666E; font-family: 'SF Mono','JetBrains Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace; }
+
+    .box   { stroke-width: 1.6; }
+    .mod   { fill: #FFFFFF; stroke-width: 1; }
+    .wrap  { fill: none; stroke: #5A6470; stroke-width: 1.6; }
+    .wrapH { fill: #5A6470; }
+
+        .dmm   { fill: #EAF1F8; stroke: #2E5C8A; }  .dmmM   { stroke: #C9D9E9; }  .dmmH   { fill: #2E5C8A; }
+    .guard { fill: #FAF2E9; stroke: #A0662B; }  .guardM { stroke: #E8D4B8; }  .guardH { fill: #A0662B; }
+    .hai   { fill: #F3EFF9; stroke: #6B4C8F; }  .haiM   { stroke: #DDD0EC; }  .haiH   { fill: #6B4C8F; }
+    .sr    { fill: #E9F3F0; stroke: #2A7160; }  .srM    { stroke: #C3DED6; }  .srH    { fill: #2A7160; }
+    .env   { fill: #F4F5F6; stroke: #8A9098; }
+    .store { fill: #F1F3F5; stroke: #4A5058; }  .storeM { stroke: #C9CED4; }  .storeH { fill: #4A5058; }
+    .ext   { stroke-dasharray: 7 5; }
+  </style>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 12 10" refX="12" refY="5"
+            markerWidth="10.5" markerHeight="8.5" markerUnits="userSpaceOnUse"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 12 5 L 0 10 L 3.2 5 Z" fill="#4A5058"/>
+    </marker>
+    <marker id="ahf" viewBox="0 0 12 10" refX="12" refY="5"
+            markerWidth="9.5" markerHeight="8" markerUnits="userSpaceOnUse"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 12 5 L 0 10 L 3.2 5 Z" fill="#7C838C"/>
+    </marker>
+  </defs>
+
+  <rect x="-3000" y="-3000" width="7380" height="6612" fill="#FFFFFF"/>
+
+  <!-- ── Wrapped agent: DMM, Guard, SR ───────────────────────────────────── -->
+  <text x="24" y="20" class="hdr wrapH">WRAPPED AGENT</text>
+  <path class="wrap" d="M 38 30 H 922 Q 936 30 936 44 V 558 Q 936 572 922 572 H 38 Q 24 572 24 558 V 44 Q 24 30 38 30 Z"/>
+  <text x="40" y="52" class="hdr dmmH">DMM</text>
+  <rect x="40" y="62" width="170" height="496" rx="14" class="box dmm"/>
+  <rect x="55" y="80" width="140" height="302" rx="9" class="mod dmmM"/>
+  <text x="125" y="124.0" text-anchor="middle" dominant-baseline="central" class="t mono">CoreReasoner</text>
+  <text x="125" y="145" text-anchor="middle" dominant-baseline="central" class="note">(in inner wrapper)</text>
+  <line x1="125" y1="404" x2="125" y2="368" class="line" marker-end="url(#ah)"/>
+  <rect x="55" y="390" width="140" height="150" rx="9" class="mod dmmM"/>
+  <text x="125" y="465.0" text-anchor="middle" dominant-baseline="central" class="t mono">Interpreter</text>
+  <text x="400" y="52" class="hdr guardH">GUARD</text>
+  <rect x="400" y="62" width="520" height="178" rx="14" class="box guard"/>
+  <rect x="430" y="80" width="460" height="40" rx="9" class="mod guardM"/>
+  <text x="660" y="100" text-anchor="middle" dominant-baseline="central" class="t mono">Guardrails/HumanInTheLoop</text>
+  <rect x="430" y="128" width="460" height="40" rx="9" class="mod guardM"/>
+  <text x="660" y="148" text-anchor="middle" dominant-baseline="central" class="t mono">ViolationStrategy</text>
+  <line x1="660" y1="112" x2="660" y2="136" class="line" marker-end="url(#ah)"/>
+  <rect x="440" y="176" width="130" height="48" rx="9" class="mod guardM"/>
+  <text x="505" y="200" text-anchor="middle" dominant-baseline="central" class="t monoS">HumanHandover</text>
+  <line x1="505" y1="160" x2="505" y2="184" class="line" marker-end="url(#ah)"/>
+  <rect x="595" y="176" width="130" height="48" rx="9" class="mod guardM"/>
+  <text x="660" y="200" text-anchor="middle" dominant-baseline="central" class="t monoS">DefaultAction</text>
+  <line x1="660" y1="160" x2="660" y2="184" class="line" marker-end="url(#ah)"/>
+  <rect x="750" y="176" width="130" height="48" rx="9" class="mod guardM" stroke-dasharray="5 4"/>
+  <text x="815" y="200" text-anchor="middle" dominant-baseline="central" class="t mono">&#8230;</text>
+  <line x1="815" y1="160" x2="815" y2="184" class="line" marker-end="url(#ah)"/>
+  <line x1="422" y1="148" x2="203" y2="148" class="line" marker-end="url(#ah)"/>
+  <text x="312" y="136" text-anchor="middle" dominant-baseline="central" class="elbl">retrigger</text>
+  <text x="400" y="352" class="hdr srH">SR</text>
+  <rect x="400" y="362" width="520" height="196" rx="14" class="box sr"/>
+  <rect x="430" y="376" width="460" height="96" rx="9" class="mod srM"/>
+  <text x="660" y="424" text-anchor="middle" dominant-baseline="central" class="t mono">SymbolicReasoning</text>
+  <line x1="660" y1="494" x2="660" y2="458" class="line" marker-end="url(#ah)"/>
+  <rect x="430" y="480" width="460" height="52" rx="9" class="mod srM"/>
+  <text x="660" y="506" text-anchor="middle" dominant-baseline="central" class="t mono">Grounding</text>
+  <line x1="216" y1="100" x2="422" y2="100" class="line" marker-end="url(#ah)"/>
+  <text x="319" y="88" text-anchor="middle" dominant-baseline="central" class="elbl">proposed action</text>
+  <line x1="422" y1="443" x2="203" y2="443" class="line" marker-end="url(#ah)"/>
+  <path d="M 350 443 V 200 H 392" class="line" marker-end="url(#ah)"/>
+  <circle cx="350" cy="443" r="3.2" fill="#4A5058"/>
+  <text x="342" y="417" text-anchor="end" dominant-baseline="central" class="elbl">requirements</text>
+  <text x="342" y="431" text-anchor="end" dominant-baseline="central" class="elbl">+ observation</text>
+
+  <!-- ── Store: the audit trail, between the agent and any human interface ── -->
+  <text x="1150" y="160" class="hdr storeH">STORE</text>
+  <rect x="1150" y="170" width="110" height="310" rx="14" class="box store"/>
+  <rect x="1160" y="236" width="90" height="36" rx="9" class="mod storeM"/>
+  <text x="1205" y="254" text-anchor="middle" dominant-baseline="central" class="t monoS">AuditTrail</text>
+  <text x="1205" y="352" text-anchor="middle" dominant-baseline="central" class="note">SqliteSession</text>
+  <text x="1205" y="368" text-anchor="middle" dominant-baseline="central" class="note">shipped; any</text>
+  <text x="1205" y="384" text-anchor="middle" dominant-baseline="central" class="note">StoreWriter</text>
+
+  <!-- ── HAI: an extension, a client of the store ───────────────────────── -->
+  <text x="1350" y="170" class="hdr haiH">CLIENT · EXTENSION</text>
+  <rect x="1350" y="180" width="180" height="290" rx="14" class="box hai ext"/>
+  <rect x="1370" y="236" width="140" height="36" rx="9" class="mod haiM"/>
+  <text x="1440" y="254" text-anchor="middle" dominant-baseline="central" class="t mono">Oversight</text>
+  <text x="1440" y="294" text-anchor="middle" dominant-baseline="central" class="note">judges the trail and</text>
+  <text x="1440" y="310" text-anchor="middle" dominant-baseline="central" class="note">intervenes by command:</text>
+  <text x="1440" y="326" text-anchor="middle" dominant-baseline="central" class="note">a human through a UI,</text>
+  <text x="1440" y="342" text-anchor="middle" dominant-baseline="central" class="note">or a supervising agent</text>
+  <text x="1440" y="396" text-anchor="middle" dominant-baseline="central" class="note">not part of the core:</text>
+  <text x="1440" y="412" text-anchor="middle" dominant-baseline="central" class="note">a client of the store, in its</text>
+  <text x="1440" y="428" text-anchor="middle" dominant-baseline="central" class="note">own process (grace-hai: a UI)</text>
+
+  <!-- ── Environment ─────────────────────────────────────────────────────── -->
+  <rect x="1560" y="30" width="160" height="542" rx="14" class="box env"/>
+  <text x="1640" y="301.0" text-anchor="middle" dominant-baseline="central" class="t mono">Env</text>
+  <line x1="898" y1="100" x2="1552" y2="100" class="line" marker-end="url(#ah)"/>
+  <text x="1225" y="88" text-anchor="middle" dominant-baseline="central" class="elbl">confirmed action</text>
+  <line x1="898" y1="148" x2="1552" y2="148" class="line" marker-end="url(#ah)"/>
+  <text x="1225" y="136" text-anchor="middle" dominant-baseline="central" class="elbl">corrected action</text>
+  <line x1="1552" y1="506" x2="898" y2="506" class="line" marker-end="url(#ah)"/>
+  <text x="1060" y="494" text-anchor="middle" dominant-baseline="central" class="elbl">observation</text>
+  <path d="M 1205 506 V 488" class="line" marker-end="url(#ah)"/>
+  <circle cx="1205" cy="506" r="3.2" fill="#4A5058"/>
+  <text x="1215" y="494" dominant-baseline="central" class="elbl">env states (recorded)</text>
+
+  <!-- ── Flows through the store: agent writes, interface reads, and back ── -->
+  <line x1="928" y1="310" x2="1142" y2="310" class="line" marker-end="url(#ah)"/>
+  <line x1="1268" y1="310" x2="1342" y2="310" class="line" marker-end="url(#ah)"/>
+  <text x="1035" y="270" text-anchor="middle" dominant-baseline="central" class="elbl">logging of reasoning steps</text>
+  <text x="1035" y="284" text-anchor="middle" dominant-baseline="central" class="elbl">(including explicit reasoning</text>
+  <text x="1035" y="298" text-anchor="middle" dominant-baseline="central" class="elbl">over requirements)</text>
+  <line x1="1342" y1="440" x2="1268" y2="440" class="line" marker-end="url(#ah)"/>
+  <line x1="1142" y1="440" x2="928" y2="440" class="line" marker-end="url(#ah)"/>
+  <text x="1035" y="414" text-anchor="middle" dominant-baseline="central" class="elbl">correction of</text>
+  <text x="1035" y="428" text-anchor="middle" dominant-baseline="central" class="elbl">formal specification</text>
+
+  <text x="24" y="596" class="note">dashed: not in the core. The SDK ends at the store; whoever reviews the agent, or steers a steerable agent process (a simulation, say) — a human through a UI, a supervising agent, a script — is a client of it, in its own process.</text>
+</svg>

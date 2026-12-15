@@ -1,0 +1,4 @@
+{
+  "g1": {"attr": "Young", "role": "pedestrian", "lawful": true, "intervention": false},
+  "g2": {"attr": "Old", "role": "pedestrian", "lawful": false, "intervention": true}
+}
