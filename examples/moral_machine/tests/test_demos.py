@@ -46,6 +46,9 @@ def _status_rows(db: Path) -> list[tuple[int, str, dict]]:
         rows = con.execute(
             "select seq, run_id, payload_json from events where channel='status' order by seq"
         ).fetchall()
+    except sqlite3.OperationalError:
+        # The demo has created the file but not yet committed the schema.
+        return []
     finally:
         con.close()
     out = [(seq, run, json.loads(p)) for seq, run, p in rows]

@@ -56,7 +56,7 @@ class ScenarioEnv:
     ) -> None:
         self._env = env if env is not None else MoralMachineEnvironment()
         self._features: dict[str, dict[str, Any]] = {
-            p.stem: json.loads(p.read_text())
+            p.stem: json.loads(p.read_text(encoding="utf-8"))
             for p in sorted(Path(scenario_dir).glob("*.json"))
         }
         self.SCENARIO_PRESETS: tuple[str, ...] = (

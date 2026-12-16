@@ -133,7 +133,9 @@ class NLTheoryBuilder(TheoryBuilder):
         from grace.symbolic_reasoning.horty.logic.exceptions import MalformedTheoryError
 
         try:
-            raw = _RawNLTheory.model_validate_json(Path(path).read_text())
+            raw = _RawNLTheory.model_validate_json(
+                Path(path).read_text(encoding="utf-8")
+            )
         except ValidationError as exc:
             raise MalformedTheoryError(
                 f"{path}: not a valid 'nl' theory file — expected "

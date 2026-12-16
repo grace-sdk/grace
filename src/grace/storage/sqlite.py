@@ -428,13 +428,19 @@ class SqliteReader:
         except OSError:
             return False  # no beacon — dead, pre-lock, or lockless store
         try:
-            if _try_lock(f):
+            acquired = _try_lock(f)
+            if acquired:
                 _unlock(f)
-                lock_path.unlink(missing_ok=True)
-                return False
-            return True
         finally:
             f.close()
+        if not acquired:
+            return True
+        # Delete only after the handle is closed: Windows refuses to unlink a
+        # file that is still open. A concurrent prober may hold it open too —
+        # then the leftover simply survives until the next probe.
+        with contextlib.suppress(OSError):  # cleanup must not fail
+            lock_path.unlink(missing_ok=True)
+        return False
 
     # ── concrete surface (viewer-owned conveniences) ─────────────────────
 

@@ -220,7 +220,9 @@ class TestGuideExampleLoads:
         assert len(theory.priorities) == 1
 
     def test_guide_example_matches_guide_text(self):
-        guide = (Path(__file__).parent.parent / "docs" / "guide.md").read_text()
+        guide = (Path(__file__).parent.parent / "docs" / "guide.md").read_text(
+            encoding="utf-8"
+        )
         for reason in self.GUIDE_EXAMPLE["reasons"]:
             assert reason["premise"] in guide, (
                 f"guide.md no longer contains the documented example premise "
