@@ -68,21 +68,9 @@ python -m moral_machine.demos.getting_started
 
 Every decision, guard verdict and environment state is written to an audit database (`./db/getting_started_run.db`; the path is printed at the end), queryable by SQL. `python -m moral_machine.demos.getting_started 20 --preset tie_break` runs a fixed dilemma with an unresolved tie in its theory twenty times. [`getting_started.py`](examples/moral_machine/demos/getting_started.py) is the starting point for reading the code: it assembles all components in forty lines — including the guard, which a rule-derived decision does not need for safety (it conforms by construction) but which is assembled so that every component and its record are on show; the guard earns its place once the DMM is an LLM. See the [example walkthrough](examples/moral_machine/README.md) for the other demos and each component, or the [implementation guide](docs/guide.md) for building an agent from scratch.
 
-## Watch it in the browser
-
-The same agent, paused on each decision with its reasoning drawn, steered from the browser: that is the viewer, [`grace-hai`](https://github.com/grace-sdk/grace-hai), a separate package installed on top of the SDK. Every demo takes `--paused`: it then opens on its first decision and waits for a client of the store, and the viewer is one.
-
-```bash
-pip install "grace-hai @ git+https://github.com/grace-sdk/grace-hai@v0.1.0"
-python -m moral_machine.demos.getting_started --paused      # terminal 1: the agent, parked on its first decision
-python -m grace_hai db/getting_started_run.db               # terminal 2: the viewer on its database
-```
-
-Or both in one command: `python -m grace_hai.attach db/getting_started_run.db -- python -m moral_machine.demos.getting_started --paused` starts the agent command and attaches the viewer to the file it writes, and ends both together.
+The same agent can be watched and steered from the browser, paused on each decision with its reasoning drawn: that is the viewer, [`grace-hai`](https://github.com/grace-sdk/grace-hai), a separate package installed on top of the SDK. Its README starts the demo in one command and explains the pages and the oversight modes they support.
 
 ![Monitoring: the reasoning graph of the paused decision, the binding status of every reason, the scenario, the pending action and the steering controls](https://raw.githubusercontent.com/grace-sdk/grace-hai/main/docs/assets/viewer-monitoring.png)
-
-**Step** commits the pending decision, **Replay** starts over, **Feedback** adds a rule to the theory and the agent re-decides on the spot, **Load theory** restores any stored version; **Runs & Review** replays any finished run decision by decision. The viewer's README explains the pages and the oversight modes they support.
 
 ## Human oversight
 
